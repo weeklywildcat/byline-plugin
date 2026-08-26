@@ -1,5 +1,12 @@
 # Byline for WordPress
 
+> [!IMPORTANT]
+> Active development has moved to
+> [`weeklywildcat/byline`](https://github.com/weeklywildcat/byline). The
+> WordPress source now lives under `wordpress-plugin/` in that monorepo. This
+> standalone repository is retained intact for historical releases and update
+> compatibility, including the `v0.2.1` bridge; do not delete its tags or assets.
+
 WordPress control plane for the open-source Byline publishing platform.
 
 The plugin provides publication settings, first-party theme selection, Byline
@@ -8,9 +15,9 @@ content, and integrations. Its versioned `/byline/v1` API separates public
 static-build data from capability-protected admin operations.
 
 The legacy installed folder, `weekly-wildcat-headless.php` entrypoint,
-`weekly-wildcat/v1` REST routes, storage identifiers, GitHub update source, and
-ZIP name remain unchanged so existing Weekly Wildcat installations continue to
-update safely.
+`weekly-wildcat/v1` REST routes, storage identifiers, updater slug, and ZIP name
+remain unchanged. The bridge release moved future update checks to the canonical
+Byline repository without changing the installed plugin identity.
 
 The admin bundle uses WordPress-provided React through `@wordpress/element` and
 dependency extraction. It does not ship a second React runtime. Puck and its
@@ -72,39 +79,13 @@ available until the bridge has been deployed and observed in production.
 
 Enable auto-updates for **Byline** in WordPress admin if you want future releases installed automatically.
 
-## Release Updates
+## Historical releases
 
-Only tagged releases are used for WordPress updates. Normal pushes to `main` do not deploy to the CMS.
-
-To publish an update:
-
-1. Update the `Version:` header in `weekly-wildcat-headless.php`.
-2. Commit and push the change to `main`.
-3. Create and push a matching tag, for example:
-
-   ```sh
-   git tag v0.2.1
-   git push origin v0.2.1
-   ```
-
-GitHub Actions packages `weekly-wildcat-headless.zip` and publishes it as a release asset. WordPress uses that release asset for plugin updates.
-
-Before packaging, the workflow installs the root admin dependencies, runs the
-admin tests/typecheck/build, tests and builds the separate Discord service,
-runs syntax checks across PHP files plus the PHP regression scripts, and
-verifies that compiled admin assets are present. The release excludes raw admin
-source, dependencies, tests, repository metadata, and Discord.
-
-For local plugin/admin verification:
-
-```sh
-npm ci
-npm test
-npm run typecheck
-npm run build
-find . -type f -name '*.php' -not -path './node_modules/*' -print0 | xargs -0 -n1 php -l
-for test_file in tests/*.php; do php "$test_file"; done
-```
+This repository no longer publishes routine plugin updates. `v0.2.1` remains
+available here so installations using the historical update source can cross
+the bridge. Future source, validation, release tags, and the unchanged
+`weekly-wildcat-headless.zip` asset are maintained in
+[`weeklywildcat/byline`](https://github.com/weeklywildcat/byline).
 
 ## Notes
 
