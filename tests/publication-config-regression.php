@@ -5,6 +5,8 @@ const BYLINE_REST_NAMESPACE = 'byline/v1';
 const BYLINE_MANAGE_CAPABILITY = 'manage_byline';
 const BYLINE_PUBLICATION_SCHEMA_VERSION = 1;
 
+require __DIR__ . '/../includes/core/compatibility.php';
+
 $registered_routes = [];
 $can_manage_byline = false;
 $test_home_url = 'https://cms.weeklywildcat.com';

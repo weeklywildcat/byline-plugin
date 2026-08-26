@@ -34,7 +34,7 @@ function byline_publication_theme_ids(): array
 function byline_is_legacy_weekly_wildcat_installation(): bool
 {
     $host = (string) wp_parse_url(home_url('/'), PHP_URL_HOST);
-    return $host === 'weeklywildcat.com' || str_ends_with($host, '.weeklywildcat.com');
+    return $host === 'weeklywildcat.com' || byline_string_ends_with($host, '.weeklywildcat.com');
 }
 
 function byline_generic_publication_config(): array

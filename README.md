@@ -1,11 +1,16 @@
 # Byline for WordPress
 
+Requires WordPress 6.0 or newer and PHP 7.4 or newer. PHP 7.4 is retained as
+the compatibility floor used by the pre-bridge plugin; a currently supported
+PHP release is strongly recommended for production security.
+
 > [!IMPORTANT]
 > Active development has moved to
 > [`weeklywildcat/byline`](https://github.com/weeklywildcat/byline). The
 > WordPress source now lives under `wordpress-plugin/` in that monorepo. This
 > standalone repository is retained intact for historical releases and update
-> compatibility, including the `v0.2.1` bridge; do not delete its tags or assets.
+> compatibility, including the `v0.2.1` bridge and the fixed `v0.2.2` bridge;
+> do not delete their tags or assets.
 
 WordPress control plane for the open-source Byline publishing platform.
 
@@ -68,7 +73,7 @@ After the plugin is active, WordPress checks GitHub releases from:
 
 ### Updater repository bridge
 
-Version `0.2.1` is the final compatibility bridge released from the standalone
+Version `0.2.2` is the fixed compatibility bridge released from the standalone
 `weeklywildcat/byline-plugin` repository. Existing installations discover that
 release through the historical repository, install the unchanged
 `weekly-wildcat-headless/weekly-wildcat-headless.php` path, and then check the
@@ -81,9 +86,10 @@ Enable auto-updates for **Byline** in WordPress admin if you want future release
 
 ## Historical releases
 
-This repository no longer publishes routine plugin updates. `v0.2.1` remains
-available here so installations using the historical update source can cross
-the bridge. Future source, validation, release tags, and the unchanged
+This repository no longer publishes routine plugin updates. `v0.1.40`
+installations can cross the bridge through `v0.2.2`. The failed `v0.2.1`
+release remains available for traceability, but it can fatal on PHP 7.4; users
+should update to `v0.2.2`. Future source, validation, release tags, and the unchanged
 `weekly-wildcat-headless.zip` asset are maintained in
 [`weeklywildcat/byline`](https://github.com/weeklywildcat/byline).
 
