@@ -50,8 +50,8 @@ if (count($page_posts) !== 9 || (int) ($page_options[BYLINE_WEEKLY_PAGE_MIGRATIO
 $about = $page_posts['about'] ?? null;
 if (!is_array($about)
     || $about['post_status'] !== 'publish'
-    || !str_contains($about['post_content'], 'What We Do')
-    || !str_contains($about['post_content'], '/authors/')) {
+    || strpos($about['post_content'], 'What We Do') === false
+    || strpos($about['post_content'], '/authors/') === false) {
     fwrite(STDERR, "The migrated About page did not preserve its content and actions.\n");
     exit(1);
 }

@@ -103,7 +103,7 @@ if ($generic_defaults['identity']['name'] !== 'Example Gazette'
     || $generic_defaults['appearance']['theme'] !== 'byline-modern'
     || $generic_defaults['navigation'] !== []
     || $generic_defaults['features']['sports'] !== false
-    || str_contains(json_encode($generic_defaults), 'Weekly Wildcat')) {
+    || strpos(json_encode($generic_defaults), 'Weekly Wildcat') !== false) {
     fwrite(STDERR, "A new Byline installation inherited Weekly Wildcat identity.\n");
     exit(1);
 }
