@@ -9,7 +9,8 @@ PHP release is strongly recommended for production security.
 > [`weeklywildcat/byline`](https://github.com/weeklywildcat/byline). The
 > WordPress source now lives under `wordpress-plugin/` in that monorepo. This
 > standalone repository is retained intact for historical releases and update
-> compatibility, including the `v0.2.1` bridge and the fixed `v0.2.2` bridge;
+> compatibility, including failed releases `v0.2.1` and `v0.2.2` and the fixed
+> `v0.2.3` bridge;
 > do not delete their tags or assets.
 
 WordPress control plane for the open-source Byline publishing platform.
@@ -73,7 +74,7 @@ After the plugin is active, WordPress checks GitHub releases from:
 
 ### Updater repository bridge
 
-Version `0.2.2` is the fixed compatibility bridge released from the standalone
+Version `0.2.3` is the fixed compatibility bridge released from the standalone
 `weeklywildcat/byline-plugin` repository. Existing installations discover that
 release through the historical repository, install the unchanged
 `weekly-wildcat-headless/weekly-wildcat-headless.php` path, and then check the
@@ -87,9 +88,9 @@ Enable auto-updates for **Byline** in WordPress admin if you want future release
 ## Historical releases
 
 This repository no longer publishes routine plugin updates. `v0.1.40`
-installations can cross the bridge through `v0.2.2`. The failed `v0.2.1`
-release remains available for traceability, but it can fatal on PHP 7.4; users
-should update to `v0.2.2`. Future source, validation, release tags, and the unchanged
+installations can cross the bridge through `v0.2.3`. Failed releases `v0.2.1`
+and `v0.2.2` remain available for traceability; users should update to
+`v0.2.3`. Future source, validation, release tags, and the unchanged
 `weekly-wildcat-headless.zip` asset are maintained in
 [`weeklywildcat/byline`](https://github.com/weeklywildcat/byline).
 
